@@ -1,7 +1,7 @@
 # 🎯 Roleta
 
 [![Rust](https://img.shields.io/badge/Rust-edi%C3%A7%C3%A3o_2024-orange?logo=rust)](https://www.rust-lang.org/pt-BR)
-[![Plataforma](https://img.shields.io/badge/plataforma-Windows%20%7C%20Linux%20(X11)-blue)](https://github.com/1155dosilicon/roleta-rs)
+[![Plataforma](https://img.shields.io/badge/plataforma-Windows%20%7C%20Linux%20(X11)-blue)](https://github.com/1155dosilicon/roleta)
 [![Licença](https://img.shields.io/badge/licen%C3%A7a-BSD--3--Clause-green)](LICENSE)
 
 Menu radial (roleta de opções) para **Windows** e **Linux (X11)**, acionado pelo **botão lateral do mouse**. Segure o botão, aponte na direção da opção desejada e solte para executar. Escrito 100% em Rust, num único executável.
@@ -35,7 +35,7 @@ Menu radial (roleta de opções) para **Windows** e **Linux (X11)**, acionado pe
 
 ### Windows
 
-**Só quer usar?** Baixe o `Roleta.exe` na [página de releases](https://github.com/1155dosilicon/roleta-rs/releases/latest) e abra. Assim ele roda como usuário normal, então não aparece sobre janelas de administrador nem inicia com o Windows.
+**Só quer usar?** Baixe o `Roleta.exe` na [página de releases](https://github.com/1155dosilicon/roleta/releases/latest) e abra. Assim ele roda como usuário normal, então não aparece sobre janelas de administrador nem inicia com o Windows.
 
 **Instalação completa** (inicia no logon, funciona sobre janelas elevadas): baixe o `roleta-<versão>-windows-x86_64.zip` da mesma página, extraia e rode, num PowerShell normal (não precisa do Rust):
 
@@ -47,8 +47,8 @@ powershell -ExecutionPolicy Bypass -File instalar.ps1
 Ou, a partir do código-fonte (requer o Rust):
 
 ```powershell
-git clone https://github.com/1155dosilicon/roleta-rs.git
-cd roleta-rs
+git clone https://github.com/1155dosilicon/roleta.git
+cd roleta
 powershell -ExecutionPolicy Bypass -File instalar.ps1
 ```
 
@@ -70,7 +70,7 @@ powershell -ExecutionPolicy Bypass -File instalar.ps1 -Desinstalar
 
 ### Linux (X11)
 
-**Só quer usar?** Baixe o `roleta-<versão>-linux-x86_64.tar.gz` na [página de releases](https://github.com/1155dosilicon/roleta-rs/releases/latest) (binário estático, funciona em qualquer distro x86_64) e instale sem precisar do Rust:
+**Só quer usar?** Baixe o `roleta-<versão>-linux-x86_64.tar.gz` na [página de releases](https://github.com/1155dosilicon/roleta/releases/latest) (binário estático, funciona em qualquer distro x86_64) e instale sem precisar do Rust:
 
 ```sh
 tar xzf roleta-*-linux-x86_64.tar.gz
@@ -81,8 +81,8 @@ sh instalar.sh
 Ou compile a partir do código:
 
 ```sh
-git clone https://github.com/1155dosilicon/roleta-rs.git
-cd roleta-rs
+git clone https://github.com/1155dosilicon/roleta.git
+cd roleta
 sh instalar.sh
 ```
 
@@ -261,7 +261,7 @@ cargo build --release
 ## 📂 Estrutura
 
 ```
-roleta-rs/
+roleta/
 ├── assets/            # SVGs dos ícones embutidos + ícone do .exe
 ├── docs/              # imagem do README
 ├── examples/
