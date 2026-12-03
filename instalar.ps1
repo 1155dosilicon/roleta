@@ -1,4 +1,4 @@
-<#
+﻿<#
   Instala a Roleta (versão Rust), compilando se precisar.
 
   Uso (PowerShell normal, NÃO precisa abrir como administrador):
@@ -28,6 +28,8 @@ param(
 $ErrorActionPreference = 'Stop'
 $Destino = Join-Path $env:ProgramFiles 'Roleta'
 $Tarefa = 'Roleta'
+$ChaveUninstall = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\Roleta'
+$Publisher = '1155dosilicon'
 $ehAdmin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole(
     [Security.Principal.WindowsBuiltInRole]::Administrator)
 
@@ -39,6 +41,7 @@ if ($ehAdmin -and ($Exe -or $Desinstalar)) {
         Start-Sleep -Seconds 1
         if ($Desinstalar) {
             Unregister-ScheduledTask -TaskName $Tarefa -Confirm:$false -ErrorAction SilentlyContinue
+            if (Test-Path $ChaveUninstall) { Remove-Item $ChaveUninstall -Recurse -Force -ErrorAction SilentlyContinue }
             if (Test-Path $Destino) { Remove-Item $Destino -Recurse -Force }
             Write-Output 'DESINSTALADO'
             return
@@ -49,7 +52,22 @@ if ($ehAdmin -and ($Exe -or $Desinstalar)) {
         New-Item -ItemType Directory $Destino | Out-Null
         $exeFinal = Join-Path $Destino 'Roleta.exe'
         Copy-Item $Exe $exeFinal
+        $scriptDesinstalar = Join-Path $Destino 'desinstalar.ps1'
+        Copy-Item $PSCommandPath $scriptDesinstalar -Force
         Write-Output "Copiado para $Destino"
+
+        # registra em Programas e Recursos / Aplicativos Instalados
+        $versao = (Get-Item $exeFinal).VersionInfo.ProductVersion
+        New-Item -Path $ChaveUninstall -Force | Out-Null
+        Set-ItemProperty -Path $ChaveUninstall -Name 'DisplayName' -Value 'Roleta'
+        if ($versao) { Set-ItemProperty -Path $ChaveUninstall -Name 'DisplayVersion' -Value $versao }
+        Set-ItemProperty -Path $ChaveUninstall -Name 'Publisher' -Value $Publisher
+        Set-ItemProperty -Path $ChaveUninstall -Name 'DisplayIcon' -Value "`"$exeFinal`",0"
+        Set-ItemProperty -Path $ChaveUninstall -Name 'InstallLocation' -Value $Destino
+        Set-ItemProperty -Path $ChaveUninstall -Name 'UninstallString' -Value "powershell.exe -NoProfile -ExecutionPolicy Bypass -File `"$scriptDesinstalar`" -Desinstalar"
+        Set-ItemProperty -Path $ChaveUninstall -Name 'NoModify' -Type DWord -Value 1
+        Set-ItemProperty -Path $ChaveUninstall -Name 'NoRepair' -Type DWord -Value 1
+        Write-Output "Registrado em Programas e Recursos ($Publisher)"
 
         $acao  = New-ScheduledTaskAction -Execute $exeFinal -WorkingDirectory $Destino
         $gat   = New-ScheduledTaskTrigger -AtLogOn -User $Usuario

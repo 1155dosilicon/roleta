@@ -4,6 +4,8 @@ fn main() {
         res.set_icon("assets/roleta.ico"); // recurso de ícone ID 1 (usado na bandeja)
         res.set("FileDescription", "Roleta do mouse");
         res.set("ProductName", "Roleta");
+        res.set("CompanyName", "1155dosilicon");
+        res.set("LegalCopyright", "Copyright (c) 1155dosilicon");
         res.compile().expect("falha ao embutir o ícone");
     }
     println!("cargo:rerun-if-changed=assets/roleta.ico");
