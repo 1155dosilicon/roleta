@@ -155,11 +155,13 @@ impl App {
         mi.cbSize = size_of::<MONITORINFO>() as u32;
         // SAFETY: `mi` tem o cbSize certo e é válido para escrita.
         unsafe { GetMonitorInfoW(mon, &mut mi) };
-        let r = mi.rcMonitor;
-        let monitor = (r.left, r.top, r.right, r.bottom);
+        // área útil (sem a barra de tarefas): a barra também é TOPMOST e, ao
+        // voltar para a frente, cobriria a parte da roleta em cima dela
+        let r = mi.rcWork;
+        let area = (r.left, r.top, r.right, r.bottom);
 
         let estava_visivel = self.r.visivel;
-        let abriu = self.r.abrir((pt.x, pt.y), monitor, escala_do_monitor(mon));
+        let abriu = self.r.abrir((pt.x, pt.y), area, escala_do_monitor(mon));
         self.sincronizar();
         if !abriu {
             return;
