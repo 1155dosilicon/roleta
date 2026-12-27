@@ -20,7 +20,8 @@ pub const ATRASO_ACAO: Duration = Duration::from_millis(120);
 
 /// Ponto na tela, em pixels físicos.
 pub type Ponto = (i32, i32);
-/// Retângulo do monitor: (esquerda, topo, direita, base), em pixels físicos.
+/// Área do monitor onde a roleta cabe: (esquerda, topo, direita, base), em
+/// pixels físicos. No Windows é a área útil, sem a barra de tarefas.
 pub type Retangulo = (i32, i32, i32, i32);
 
 #[derive(Debug, PartialEq, Eq)]
@@ -340,6 +341,20 @@ mod tests {
         assert_eq!(centro_no_monitor((1930, 5), (1920, 0, 3840, 1080), 100), (2020, 100));
         // monitor menor que a roleta: encosta no canto de cima/esquerda
         assert_eq!(centro_no_monitor((50, 50), (0, 0, 150, 150), 100), (100, 100));
+    }
+
+    /// Regressão: com o cursor na barra de tarefas (fora da área útil) a
+    /// roleta sobe inteira para cima dela e o cursor vai para o centro.
+    #[test]
+    fn cursor_na_barra_de_tarefas_abre_acima_dela() {
+        let (area, meio) = ((0, 0, 1366, 720), 156);
+        for p in [(683, 708), (683, 763), (1363, 765)] {
+            let c = centro_no_monitor(p, area, meio);
+            assert!(c.1 + meio <= 720 && c.0 + meio <= 1366, "{p:?} -> {c:?}");
+            assert!(fora_do_miolo((p.0 - c.0) as f32, (p.1 - c.1) as f32, 38.0));
+        }
+        // barra em cima da tela
+        assert_eq!(centro_no_monitor((683, 10), (0, 48, 1366, 768), meio), (683, 204));
     }
 
     /// Regressão: perto da borda o centro anda e o cursor cai numa fatia; sem
