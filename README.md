@@ -291,4 +291,4 @@ roleta/
 
 ## 📄 Licença
 
-Distribuído sob a licença BSD 3-Clause — veja [LICENSE](LICENSE).
+[No-OpenAI Source-Available License 1.0](LICENSE): licença de protesto, *source-available*, sem direitos para a OpenAI nem para uso com os modelos dela ([sobre](https://github.com/1155dosilicon/no-openai-license)). Versões publicadas antes desta mudança continuam sob a licença anterior.

@@ -5,7 +5,7 @@ edition = "2024"
 # let chains e slice::as_chunks (1.88), File::try_lock (1.89)
 rust-version = "1.89"
 description = "Menu radial para Windows e Linux (X11) acionado pelo botão lateral do mouse"
-license = "BSD-3-Clause"
+license-file = "LICENSE"
 repository = "https://github.com/1155dosilicon/roleta"
 readme = "README.md"
 keywords = ["windows", "linux", "mouse", "pie-menu", "radial-menu"]
